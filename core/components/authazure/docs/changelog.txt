@@ -1,5 +1,12 @@
 Changelog for authAzure.
 
+authAzure 1.0.0-rc2 (December 10, 2026)
+====================================
+- Bundle dependencies under the AuthAzureVendor\ namespace (Strauss) so Guzzle/PSR-7 copies shipped by other extras can no longer clash
+- Update guzzlehttp/guzzle to 8.7.0 (fixes GHSA-fhrc-5gm6-wm85 and GHSA-q8xj-qg45-4pvq), guzzlehttp/psr7 to 3.6.1 and firebase/php-jwt to 7.3.0
+- Upgrade note: tokens cached by earlier versions can no longer be read, so users must sign in again; clear the aaz cache partition after upgrading
+- Upgrade note: site code that type-hints AccessToken must use AuthAzureVendor\TheNetworg\OAuth2\Client\Token\AccessToken
+
 authAzure 1.0.0-rc1 (November 24, 2026)
 ====================================
 - First release candidate for 1.0.0 (no functional changes since beta6)
