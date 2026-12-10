@@ -15,8 +15,14 @@ yarn.lock
 _dev/
 /.idea
 
-# ignore composer vendor dir
+# ignore composer vendor dirs: vendor/ holds the unprefixed packages, vendor-prefixed/ the copies Strauss
+# prefixes and the package ships; vendors/ is the pre-Strauss vendor dir
+/vendor
 /core/components/authazure/vendors
+/core/components/authazure/vendor-prefixed
+
+# ignore the Strauss phar, downloaded by composer install
+/tools
 
 # ignore claude code files
 CLAUDE.md

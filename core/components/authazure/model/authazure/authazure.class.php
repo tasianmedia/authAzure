@@ -1,8 +1,8 @@
 <?php
 
-use TheNetworg\OAuth2\Client\Provider\Azure;
-use TheNetworg\OAuth2\Client\Token\AccessToken;
-use League\OAuth2\Client\Provider\Exception\IdentityProviderException;
+use AuthAzureVendor\TheNetworg\OAuth2\Client\Provider\Azure;
+use AuthAzureVendor\TheNetworg\OAuth2\Client\Token\AccessToken;
+use AuthAzureVendor\League\OAuth2\Client\Provider\Exception\IdentityProviderException;
 
 /**
  * The authAzure service class.
@@ -25,7 +25,7 @@ class AuthAzure
         $this->config = array_merge(array(
             'basePath' => $basePath,
             'corePath' => $basePath,
-            'vendorPath' => $basePath . 'vendors/',
+            'vendorPath' => $basePath . 'vendor-prefixed/',
             'modelPath' => $basePath . 'model/',
             'processorsPath' => $basePath . 'processors/',
             'templatesPath' => $basePath . 'templates/',

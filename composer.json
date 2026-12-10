@@ -1,6 +1,6 @@
 {
   "config": {
-    "vendor-dir": "core/components/authazure/vendors",
+    "vendor-dir": "vendor",
     "platform": {
       "php": "8.4.0"
     }
@@ -10,5 +10,26 @@
     "ext-json": "*",
     "ext-openssl": "*",
     "thenetworg/oauth2-azure": "^2.2.6"
+  },
+  "replace": {
+    "symfony/polyfill-php80": "*",
+    "symfony/polyfill-php82": "*"
+  },
+  "extra": {
+    "strauss": {
+      "target_directory": "core/components/authazure/vendor-prefixed",
+      "namespace_prefix": "AuthAzureVendor\\",
+      "classmap_prefix": "AuthAzureVendor_",
+      "constant_prefix": "AUTHAZUREVENDOR_",
+      "delete_vendor_packages": false
+    }
+  },
+  "scripts": {
+    "prefix-namespaces": [
+      "sh -c 'test -f ./tools/strauss.phar || curl -o tools/strauss.phar -L -C - --create-dirs https://github.com/BrianHenryIE/strauss/releases/latest/download/strauss.phar'",
+      "@php tools/strauss.phar"
+    ],
+    "post-install-cmd": "@prefix-namespaces",
+    "post-update-cmd": "@prefix-namespaces"
   }
 }
